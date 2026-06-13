@@ -42,11 +42,21 @@
         document.getElementById('login-form').addEventListener('submit', function(e) {
             e.preventDefault();
             var xhr = new XMLHttpRequest();
-            xhr.open('POST', 'Dashboard');
+            xhr.open('POST', 'Dashboard', false);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-            xhr.onload = function() { window.location.href = 'Dashboard'; };
-            xhr.onerror = function() { window.location.href = 'Dashboard'; };
             xhr.send('password=' + encodeURIComponent(document.getElementById('password').value));
+            if (xhr.status === 200) {
+                document.getElementById('login-form').style.display = 'none';
+                var div = document.createElement('div');
+                div.className = 'input-area';
+                div.innerHTML = '<p>Login successful. Please reload the page to continue.</p>';
+                document.getElementById('page').appendChild(div);
+            } else {
+                var err = document.createElement('div');
+                err.style.color = 'red';
+                err.textContent = 'Incorrect password.';
+                document.getElementById('login-form').appendChild(err);
+            }
         });
     </script>
 </body>
