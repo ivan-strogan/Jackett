@@ -45,7 +45,7 @@
             xhr.open('POST', 'Dashboard', false);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
             xhr.send('password=' + encodeURIComponent(document.getElementById('password').value));
-            if (xhr.status === 200) {
+            if (xhr.status === 200 && xhr.responseURL.indexOf('Dashboard') !== -1) {
                 document.getElementById('login-form').style.display = 'none';
                 var div = document.createElement('div');
                 div.className = 'input-area';
