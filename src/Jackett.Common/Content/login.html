@@ -28,7 +28,7 @@
 
         <hr />
         <h1>Login</h1>
-        <form action="Dashboard" method="post">
+        <form id="login-form" action="Dashboard" method="post">
             <div class="input-area">
                 <span class="input-header">Admin password</span>
                 <input id="password" name="password" class="form-control input-right" type="password">
@@ -38,5 +38,26 @@
             </div>
         </form>
     </div>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', 'Dashboard', false);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.send('password=' + encodeURIComponent(document.getElementById('password').value));
+            if (xhr.status === 200 && xhr.responseURL.indexOf('Dashboard') !== -1) {
+                document.getElementById('login-form').style.display = 'none';
+                var div = document.createElement('div');
+                div.className = 'input-area';
+                div.innerHTML = '<p>Login successful. Please reload the page to continue.</p>';
+                document.getElementById('page').appendChild(div);
+            } else {
+                var err = document.createElement('div');
+                err.style.color = 'red';
+                err.textContent = 'Incorrect password.';
+                document.getElementById('login-form').appendChild(err);
+            }
+        });
+    </script>
 </body>
 </html>
