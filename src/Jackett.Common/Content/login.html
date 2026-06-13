@@ -28,7 +28,7 @@
 
         <hr />
         <h1>Login</h1>
-        <form action="Dashboard" method="post">
+        <form id="login-form" action="Dashboard" method="post">
             <div class="input-area">
                 <span class="input-header">Admin password</span>
                 <input id="password" name="password" class="form-control input-right" type="password">
@@ -38,5 +38,16 @@
             </div>
         </form>
     </div>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', 'Dashboard');
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.onload = function() { window.location.href = 'Dashboard'; };
+            xhr.onerror = function() { window.location.href = 'Dashboard'; };
+            xhr.send('password=' + encodeURIComponent(document.getElementById('password').value));
+        });
+    </script>
 </body>
 </html>
